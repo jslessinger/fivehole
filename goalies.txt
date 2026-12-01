@@ -21,3 +21,4 @@ ICE 2026020392 PHI@WSH 2026-11-25
 2026-12-01 SJS Yaroslav Askarov confirmed
 2026-12-01 COL Mackenzie Blackwood confirmed
 2026-12-01 BOS Jeremy Swayman confirmed
+2026-12-01 BUF Colten Ellis confirmed
