@@ -16,3 +16,4 @@ ICE 2026020392 PHI@WSH 2026-11-25
 2026-11-27 BUF Ukko-Pekka Luukkonen expected
 2026-12-01 VAN Kevin Lankinen expected
 2026-12-01 CGY Devin Cooley confirmed
+2026-12-01 NYI Ilya Sorokin confirmed
