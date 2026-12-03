@@ -33,3 +33,4 @@ ICE 2026020392 PHI@WSH 2026-11-25
 2026-12-03 FLA Jacob Markstrom confirmed
 2026-12-03 COL Scott Wedgewood confirmed
 2026-12-03 DET Daniil Tarasov confirmed
+2026-12-03 SJS Alex Nedeljkovic confirmed
