@@ -36,3 +36,4 @@ ICE 2026020392 PHI@WSH 2026-11-25
 2026-12-03 SJS Alex Nedeljkovic confirmed
 2026-12-03 NYR Dylan Garand confirmed
 2026-12-03 PHI Joseph Woll confirmed
+2026-12-03 NYI Ilya Sorokin confirmed
