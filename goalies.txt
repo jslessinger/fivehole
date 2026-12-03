@@ -46,3 +46,4 @@ ICE 2026020392 PHI@WSH 2026-11-25
 2026-12-03 SEA Nikke Kokko expected
 2026-12-03 VGK Adin Hill confirmed
 2026-12-03 MIN Jesper Wallstedt confirmed
+2026-12-03 LAK Darcy Kuemper confirmed
