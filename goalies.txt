@@ -27,3 +27,4 @@ ICE 2026020392 PHI@WSH 2026-11-25
 2026-12-01 MIN Jesper Wallstedt confirmed
 2026-12-01 VGK Carter Hart confirmed
 2026-12-03 NJD Connor Hellebuyck confirmed
+2026-12-03 OTT Linus Ullmark confirmed
