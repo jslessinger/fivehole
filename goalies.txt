@@ -40,3 +40,4 @@ ICE 2026020392 PHI@WSH 2026-11-25
 2026-12-03 CHI Spencer Knight confirmed
 2026-12-03 NSH Juuse Saros confirmed
 2026-12-03 CGY Dustin Wolf confirmed
+2026-12-03 WSH Logan Thompson confirmed
