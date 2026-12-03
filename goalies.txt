@@ -44,3 +44,4 @@ ICE 2026020392 PHI@WSH 2026-11-25
 2026-12-03 EDM Devon Levi confirmed
 2026-12-03 DAL Casey DeSmith confirmed
 2026-12-03 SEA Nikke Kokko expected
+2026-12-03 VGK Adin Hill confirmed
