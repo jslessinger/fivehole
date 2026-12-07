@@ -49,3 +49,4 @@ ICE 2026020392 PHI@WSH 2026-11-25
 2026-12-03 LAK Darcy Kuemper confirmed
 2026-12-05 FLA Akira Schmid confirmed
 2026-12-05 CAR Brandon Bussi expected
+2026-12-07 COL Ilya Nabokov confirmed
