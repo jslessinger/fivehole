@@ -9,7 +9,6 @@
 2026-10-31 BUF Ukko-Pekka Luukkonen expected
 2026-11-19 PHI Joseph Woll expected
 2026-11-19 NYI Semyon Varlamov expected
-ICE 2026020392 PHI@WSH 2026-11-25
 2026-11-25 MTL Jacob Fowler confirmed
 2026-11-27 NJD Jake Allen expected
 2026-11-27 NYI Semyon Varlamov expected
@@ -54,3 +53,4 @@ ICE 2026020392 PHI@WSH 2026-11-25
 2026-12-07 NYR Joonas Korpisalo confirmed
 2026-12-07 CBJ Jet Greaves confirmed
 2026-12-07 VAN Leevi Meriläinen confirmed
+ICE 2026020488 BOS@FLA 2026-12-08
