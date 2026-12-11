@@ -58,3 +58,4 @@ ICE 2026020488 BOS@FLA 2026-12-08
 2026-12-10 BUF Colten Ellis confirmed
 2026-12-10 ANA Ville Husso confirmed
 2026-12-11 CAR Brandon Bussi expected
+2026-12-11 SJS Alex Nedeljkovic expected
