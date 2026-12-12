@@ -53,10 +53,10 @@
 2026-12-07 NYR Joonas Korpisalo confirmed
 2026-12-07 CBJ Jet Greaves confirmed
 2026-12-07 VAN Leevi Meriläinen confirmed
-ICE 2026020488 BOS@FLA 2026-12-08
 2026-12-10 EDM Tristan Jarry confirmed
 2026-12-10 BUF Colten Ellis confirmed
 2026-12-10 ANA Ville Husso confirmed
 2026-12-11 CAR Brandon Bussi expected
 2026-12-11 SJS Alex Nedeljkovic expected
 2026-12-12 WPG Nico Daws expected
+ICE 2026020518 ANA@BUF 2026-12-12
