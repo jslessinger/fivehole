@@ -73,3 +73,4 @@ ICE 2026020546 WSH@DAL 2026-12-15
 2026-12-15 CAR Pyotr Kochetkov confirmed
 2026-12-15 LAK Darcy Kuemper confirmed
 2026-12-15 WPG Stuart Skinner confirmed
+2026-12-15 STL Joel Hofer confirmed
