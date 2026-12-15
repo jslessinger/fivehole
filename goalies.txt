@@ -70,3 +70,4 @@ ICE 2026020546 WSH@DAL 2026-12-15
 2026-12-15 CGY Dustin Wolf confirmed
 2026-12-15 NYR Joonas Korpisalo confirmed
 2026-12-15 PIT Arturs Silovs confirmed
+2026-12-15 CAR Pyotr Kochetkov confirmed
