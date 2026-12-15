@@ -77,3 +77,4 @@ ICE 2026020546 WSH@DAL 2026-12-15
 2026-12-15 SEA Philipp Grubauer confirmed
 2026-12-15 NSH Juuse Saros confirmed
 2026-12-15 TOR Anthony Stolarz confirmed
+2026-12-15 NYI Ilya Sorokin confirmed
