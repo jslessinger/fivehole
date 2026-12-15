@@ -59,8 +59,8 @@
 2026-12-11 CAR Brandon Bussi expected
 2026-12-11 SJS Alex Nedeljkovic expected
 2026-12-12 WPG Nico Daws expected
-ICE 2026020518 ANA@BUF 2026-12-12
 2026-12-13 NYR Dylan Garand confirmed
 2026-12-14 OTT Samuel Ersson confirmed
 2026-12-14 FLA Akira Schmid confirmed
 2026-12-14 EDM Devon Levi confirmed
+ICE 2026020546 WSH@DAL 2026-12-15
