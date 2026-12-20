@@ -191,7 +191,9 @@ for t,P in players.items():
             elif pid in rteam and rteam[pid]!=t: st='Traded'
             elif rstat.get(pid) in ('CUT','RET') or (pid not in rteam and t in ROS_TEAMS): st='Released'
             elif rstat.get(pid) in ('INA','DEV','EXE','TRT') and t in ROS_CURRENT: st='Inactive'
-            if pid in istat and st not in ('IR','Traded','Released'): st=istat[pid]
+            # This week's injury report is newer than the weekly roster snapshot. A player listed as IR who shows
+            # up on it has been designated to return (or activated), so the report's status wins.
+            if pid in istat and st not in ('Traded','Released'): st=istat[pid]
             # keyed by team: a traded player is listed under both teams, and only the old team's entry is 'Traded'
             if st: status.setdefault(t,{})[pid]=[st,iinj.get(pid,'')]
 dinj={}
