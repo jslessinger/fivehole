@@ -507,6 +507,7 @@ table.h2h td,table.h2h th{text-align:left}
     <button type="button" data-lpos="RB" aria-pressed="false">RB</button>
     <button type="button" data-lpos="WR" aria-pressed="false">WR</button>
     <button type="button" data-lpos="TE" aria-pressed="false">TE</button>
+    <button type="button" data-lpos="K" aria-pressed="false">K</button>
   </div>
   <div data-lp="sum">
   <h3 class="logh">Game totals by position</h3>
@@ -520,6 +521,10 @@ table.h2h td,table.h2h th{text-align:left}
   <h3 class="logh" id="ruTitle">Rushing allowed, by player</h3>
   <div class="seg" id="segRu" style="display:none"></div>
   <div class="tablewrap"><table id="logRu" class="glog"></table></div>
+  </div>
+  <div data-lp="K" hidden>
+  <h3 class="logh">Kicking allowed</h3>
+  <div class="tablewrap"><table id="logK" class="glog"></table></div>
   </div>
   <div data-lp="RB WR TE" hidden>
   <h3 class="logh" id="reTitle">Receiving allowed, by player</h3>
@@ -661,8 +666,11 @@ function render(){
        <td>${fmt(x.o)}<span class="rk">${ord(x.orank)} in NFL</span></td>
        <td><b>${Math.round(x.exp)}</b><span class="rk ${delta>=0?'up':'down'}">${delta>=0?'+':'−'}${fmt(Math.abs(delta))} vs usual</span></td>
        <td>${pl?`<button type="button" class="plink" data-pid="${(RLg.pick[x.r.k]||{p:[]}).p[7]}" data-pos="${POS_OF[x.r.k]}" data-role="${ROLE_LABEL[x.r.k]}">${pl.name}</button>${stTag(pl)}<span class="rk">${fmt(pl.pg)} → <b>${fmt(proj)}</b> yds</span>`:'<span class="hint">—</span>'}</td></tr>`;}).join('');
+   const kRow=(()=>{const KT=kTable(S.win),dv=KT.vals[def];if(!dv) return '';const f=KT.avg>0?dv.v/KT.avg:1;const [c,l]=grade(f);
+     const ko=kAgg(off,'off',S.win),og=ko.g||1;const K=kickers(off)[0];
+     return `<tr><td><b>Kicking</b><span class="tag t-${c}">${l}</span></td><td>${fmt(dv.v)} FGA<span class="rk">${ord(KT.rank[def])} most · avg ${fmt(KT.avg)}</span></td><td>${fmt(ko.a[1]/og)} FGA<span class="rk">${kpct(ko.a[0],ko.a[1])} made</span></td><td><span class="hint">—</span></td><td>${K?`<button type="button" class="plink" data-pid="${K[1]}" data-pos="K" data-role="K">${K[0]}</button><span class="rk">FG ${K[3]}/${K[4]} · XP ${K[5]}/${K[6]}</span>`:'<span class="hint">—</span>'}</td></tr>`;})();
    const GS=D.schedule.find(s=>s[0]===HW&&((s[2]===def&&s[3]===off)||(s[2]===off&&s[3]===def)));
-   $('glance').innerHTML=`${wxCard(GS)}<div class="tablewrap"><table class="nglance"><thead><tr><th>Position</th><th>${nick(def)} allow / g</th><th>${nick(off)} gain / g</th><th>Expected</th><th>Key player <span class="hint">usual → this week</span></th></tr></thead><tbody>${trs}</tbody></table></div>
+   $('glance').innerHTML=`${wxCard(GS)}<div class="tablewrap"><table class="nglance"><thead><tr><th>Position</th><th>${nick(def)} allow / g</th><th>${nick(off)} gain / g</th><th>Expected</th><th>Key player <span class="hint">usual → this week</span></th></tr></thead><tbody>${trs}${kRow}</tbody></table></div>
      <div class="cols" style="margin-top:14px"><div class="gcard"><h3>${nick(off)} offense: out</h3>${outs.length?`<ul class="injl">${outs.map(o=>`<li><span>${o}</span></li>`).join('')}</ul>`:'<p class="hint" style="margin:0">No key players out.</p>'}</div>
      <div class="gcard"><h3>${nick(def)} defense: injuries</h3>${DIg.length?`<ul class="injl">${DIg.slice(0,6).map(x=>`<li><span><b>${x[0]}</b> <span class="hint">${x[1]}</span></span><span class="st st-${String(x[3]||'').toLowerCase()}">${x[3]||''}</span></li>`).join('')}</ul>${DIg.length>6?`<p class="hint" style="margin:6px 0 0">+${DIg.length-6} more on the Positions tab.</p>`:''}`:'<p class="hint" style="margin:0">None listed.</p>'}</div></div>
      <p class="hint" style="margin-top:8px">Rows run from the softest matchup to the toughest; the shaded row is the best one. “Expected” blends what the offense usually gains with what this defense allows. The key player is who should fill that role this week, with his usual yards per game and this week’s projection. Full detail is on the other tabs.</p>`;}
@@ -685,6 +693,7 @@ function render(){
       return `<li class="${p.out?'outp':''}"><span><button type="button" class="plink" data-pid="${p.p[7]}" data-pos="${pos}" data-role="${pos==='WR'?(p.role?ROLE_LABEL[p.role]:''):pos}" title="View game log">${n}</button>${st}</span><span>${main}</span></li>`}).join(''):'<li class="hint">No production recorded</li>';
     return `<div class="pcard"><h3>${x.title?x.title:pos==='WR'?'Wide receivers by depth chart':pos==='TE'?'Tight ends':'Quarterbacks'} ${lab?`<span class="tag t-${cls}" style="margin:0">${lab}</span>`:''}</h3><ul>${rowsH}</ul></div>`;
   }).join('');
+  $('players').innerHTML+=kCard(off,def);
   const DI=(D.dinj[def]||[]);
   $('dinj').innerHTML=DI.length?`<h3>${nick(def)} defense injury report <span class="hint">Week ${D.injWeek}</span></h3><ul>${DI.map(x=>`<li><span><b>${x[0]}</b> <span class="hint">${x[1]}${x[4]?' · '+x[4]:''}</span></span><span class="st st-${x[3].toLowerCase()}">${x[3]}</span></li>`).join('')}</ul>`:`<h3>${nick(def)} defense injury report</h3><p class="hint" style="margin:0">No defensive players listed for Week ${D.injWeek}.</p>`;
 
@@ -692,6 +701,7 @@ function render(){
   $('wkTitle').textContent=`${nick(def)} defense game log`;
   renderSummary();
   renderLogs();
+  renderKLog();
   renderLeague();
 }
 function renderSummary(){
@@ -808,6 +818,38 @@ function renderLeague(){
 }
 
 const fmtDay=(d,t)=>{const dt=new Date(d+'T12:00:00');let s=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});if(t){let [H,M]=t.split(':').map(Number);s+=` · ${(H%12)||12}:${String(M).padStart(2,'0')} ${H<12?'AM':'PM'} ET`;}return s;};
+// ============== kickers ==============
+const KZ=[0,0,0,0];
+function kAgg(t,side,win){const T=((D.kick||{}).team||{})[t];const wk=weeksOf(side==='def'?'def':'off',t,win);
+  const a=[0,0,0,0];wk.forEach(w=>{const v=T&&T[side][w];if(v)for(let i=0;i<4;i++)a[i]+=v[i];});return {g:wk.length,a};}
+function kTable(win){const K='k'+win;if(CACHE[K]) return CACHE[K];
+  const v=TEAMS.map(t=>{const x=kAgg(t,'def',win);return {t,v:x.g?x.a[1]/x.g:0,x:x.g?x.a[3]/x.g:0};});
+  const avg=v.reduce((s,o)=>s+o.v,0)/v.length, xavg=v.reduce((s,o)=>s+o.x,0)/v.length;
+  const srt=[...v].sort((a,b)=>b.v-a.v);const rank={};srt.forEach((o,i)=>rank[o.t]=i+1);
+  return CACHE[K]={avg,xavg,rank,vals:Object.fromEntries(v.map(o=>[o.t,o]))};}
+const kpct=(m,a)=>a?Math.round(m/a*100)+'%':'—';
+const KOUT=['Out','IR','Doubtful','Traded','Released','Inactive'];
+function kickers(t){const L=((D.kick||{}).players||{})[t]||[];const last=k=>{const g=((D.kick||{}).log||{})[k[1]]||[];return g.length?g[g.length-1][0]:0;};
+  const out=k=>{const st=stOf([k[0],0,0,0,0,0,0,k[1]],t);return st&&KOUT.includes(st[0])?1:0;};
+  return [...L].sort((a,b)=>out(a)-out(b)||last(b)-last(a)||(b[4]+b[6])-(a[4]+a[6]));}
+function kCard(off,def){
+  const KT=kTable(S.win), d=kAgg(def,'def',S.win), dv=KT.vals[def]||{v:0,x:0};
+  const f=KT.avg>0?dv.v/KT.avg:1; const [cls,lab]=grade(f);
+  const L=kickers(off).slice(0,3);
+  const rowsH=L.length?L.map(k=>{const st=stOf([k[0],0,0,0,0,0,0,k[1]],off);const out=st&&KOUT.includes(st[0]);
+    return `<li class="${out?'outp':''}"><span><button type="button" class="plink" data-pid="${k[1]}" data-pos="K" data-role="K" title="View game log">${k[0]}</button>${st?`<span class="st st-${st[0].toLowerCase()}">${st[0]}</span>`:''}<br><span class="hint">${k[2]} games · long ${k[7]??'—'}</span></span><span>FG ${k[3]}/${k[4]} <span class="hint">${kpct(k[3],k[4])}</span><br><span class="hint">XP ${k[5]}/${k[6]} · ${fmt(k[4]/k[2])} FGA/g</span></span></li>`;}).join(''):'<li class="hint">No kicks recorded</li>';
+  const g=d.g||1;
+  return `<div class="pcard"><h3>Kicking <span class="tag t-${cls}" style="margin:0">${lab}</span></h3><ul>${rowsH}</ul>
+    <p class="hint" style="margin:8px 0 0">${nick(def)} D allows ${fmt(d.a[0]/g)}/${fmt(d.a[1]/g)} FG and ${fmt(d.a[2]/g)}/${fmt(d.a[3]/g)} XP per game${S.win==='l3'?' (last 3)':''}: ${ord(KT.rank[def])} most FG tries in the NFL (avg ${fmt(KT.avg)}).</p></div>`;}
+function renderKLog(){
+  const def=S.def, wks=weeksOf('def',def,S.win), T=((D.kick||{}).team||{})[def]||{def:{}};
+  const nm=w=>{const o=(oppOfWeek(def,w).match(/[A-Z]{2,3}$/)||[''])[0];const k=(kickers(o)).filter(k=>((D.kick.log||{})[k[1]]||[]).some(r=>r[0]===w&&r[1]===def));return k.map(x=>x[0]).join(', ')||'—';};
+  let a=[0,0,0,0],lg=null;
+  const rows=wks.map(w=>{const v=T.def[w]||[0,0,0,0,null];for(let i=0;i<4;i++)a[i]+=v[i];if(v[4]!=null)lg=Math.max(lg||0,v[4]);
+    return `<tr><td>${w}</td><td>${oppOfWeek(def,w)}</td><td>${nm(w)}</td><td>${v[0]}/${v[1]}</td><td>${kpct(v[0],v[1])}</td><td>${v[2]}/${v[3]}</td><td>${v[4]??'—'}</td></tr>`;}).join('');
+  const g=wks.length||1;
+  $('logK').innerHTML=`<thead><tr><th>Wk</th><th>Opp</th><th>Kicker</th><th>FG</th><th>FG%</th><th>XP</th><th>Long</th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">No games recorded yet.</td></tr>'}</tbody>
+    <tfoot><tr><td colspan="3">Per game${S.win==='l3'?' (last 3)':''}</td><td>${fmt(a[0]/g)}/${fmt(a[1]/g)}</td><td>${kpct(a[0],a[1])}</td><td>${fmt(a[2]/g)}/${fmt(a[3]/g)}</td><td>${lg??'—'}</td></tr></tfoot>`;}
 function softSpots(def,off){
   return ROWS.filter(r=>r.board!==false).map(r=>{const T=tableFor('def',r.y,'l3');const a=T.avg;const f=a>0?T.vals[def]/a:1;return {r,f};}).sort((x,y)=>y.f-x.f);
 }
@@ -1302,7 +1344,17 @@ async function setIce(g,on){
 }
 
 // ============== player game log popup ==============
+function openKlog(pid){
+  const L=((D.kick||{}).log||{})[pid]||[]; const team=S.off; const k=kickers(team).find(x=>x[1]===pid)||[pid];
+  $('plogTitle').textContent=k[0];
+  $('plogSub').textContent=`${NAMES[team]} · K · faces the ${nick(S.def)} defense next${L.length?'':' · no games played yet'}`;
+  const sum=i=>L.reduce((s,r)=>s+r[i],0), g=L.length||1, lgs=L.map(r=>r[7]).filter(v=>v!=null);
+  $('plogTbl').innerHTML=`<thead><tr><th>Wk</th><th>Opp</th><th>FG</th><th>FG%</th><th>XP</th><th>Long</th></tr></thead><tbody>${L.length?L.map(r=>`<tr><td>${r[0]}</td><td>${r[2]?'vs':'@'} ${r[1]}</td><td>${r[3]}/${r[4]}</td><td>${kpct(r[3],r[4])}</td><td>${r[5]}/${r[6]}</td><td>${r[7]??'—'}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">No games this season.</td></tr>'}</tbody>
+    ${L.length?`<tfoot><tr><td colspan="2">Season</td><td>${sum(3)}/${sum(4)}</td><td>${kpct(sum(3),sum(4))}</td><td>${sum(5)}/${sum(6)}</td><td>${lgs.length?Math.max(...lgs):'—'}</td></tr><tr><td colspan="2">Per game</td><td>${fmt(sum(3)/g)}/${fmt(sum(4)/g)}</td><td></td><td>${fmt(sum(5)/g)}/${fmt(sum(6)/g)}</td><td></td></tr></tfoot>`:''}`;
+  const dlg=$('plogDlg'); if(dlg.showModal&&!dlg.open) dlg.showModal(); else dlg.setAttribute('open','');
+}
 function openPlog(pid,pos,role){
+  if(pos==='K') return openKlog(pid);
   const L=(D.plog||{})[pid]||[]; const team=S.off;
   const all=Object.values(D.players[team]||{}).flat(); const pl=all.find(x=>x[7]===pid)||[pid];
   $('plogTitle').textContent=pl[0];
