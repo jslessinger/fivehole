@@ -196,13 +196,47 @@ for t,P in players.items():
             if pid in istat and st not in ('Traded','Released'): st=istat[pid]
             # keyed by team: a traded player is listed under both teams, and only the old team's entry is 'Traded'
             if st: status.setdefault(t,{})[pid]=[st,iinj.get(pid,'')]
+# ---- kickers: field goals and extra points ----
+# kick.team[t]['off'|'def'][week] = [FG made, FG att, XP made, XP att, long FG]  (kicking by t / allowed by t's defense)
+# kick.players[t] = [[name, id, games, FGM, FGA, XPM, XPA, long]]   kick.log[id] = [[wk, opp, home, FGM, FGA, XPM, XPA, long]]
+kick={'team':{},'players':{},'log':{}}
+try:
+    kw=pd.read_csv('w.csv',low_memory=False)
+    if 'season_type' in kw.columns: kw=kw[kw.season_type=='REG']
+    kw=kw[(kw.position=='K')&((kw.fg_att.fillna(0)>0)|(kw.pat_att.fillna(0)>0))].copy()
+    for c in ['fg_made','fg_att','pat_made','pat_att']: kw[c]=kw[c].fillna(0).astype(int)
+    for (t,wk),x in kw.groupby(['team','week']):
+        o=x.opponent_team.iloc[0]; wk=int(wk)
+        lg=x.fg_long.max(); lg=None if pd.isna(lg) else int(lg)
+        v=[int(x.fg_made.sum()),int(x.fg_att.sum()),int(x.pat_made.sum()),int(x.pat_att.sum()),lg]
+        kick['team'].setdefault(t,{'off':{},'def':{}})['off'][str(wk)]=v
+        kick['team'].setdefault(o,{'off':{},'def':{}})['def'][str(wk)]=v
+    for (t,pid,n),x in kw.groupby(['team','player_id','player_display_name']):
+        lg=x.fg_long.max()
+        kick['players'].setdefault(t,[]).append([n,pid,int(len(x)),int(x.fg_made.sum()),int(x.fg_att.sum()),int(x.pat_made.sum()),int(x.pat_att.sum()),None if pd.isna(lg) else int(lg)])
+    for t in kick['players']: kick['players'][t].sort(key=lambda r:-(r[4]+r[6]))
+    for r in kw.sort_values('week').itertuples():
+        wk=int(r.week)
+        kick['log'].setdefault(r.player_id,[]).append([wk,r.opponent_team,_home.get((wk,r.team),0),r.fg_made,r.fg_att,r.pat_made,r.pat_att,None if pd.isna(r.fg_long) else int(r.fg_long)])
+    # availability, same rules as the other positions
+    for t,L in kick['players'].items():
+        for k_ in L:
+            pid=k_[1]; st=None
+            if rstat.get(pid)=='RES': st='IR'
+            elif pid in rteam and rteam[pid]!=t: st='Traded'
+            elif rstat.get(pid) in ('CUT','RET') or (pid not in rteam and t in ROS_TEAMS): st='Released'
+            if pid in istat and st not in ('Traded','Released'): st=istat[pid]
+            if st: status.setdefault(t,{})[pid]=[st,iinj.get(pid,'')]
+    print('kickers:',sum(len(v) for v in kick['players'].values()),flush=True)
+except Exception as e:  # noqa: BLE001
+    print('kickers skipped:',e,flush=True)
 dinj={}
 dpos={'CB':'DB','S':'DB','SAF':'DB','DB':'DB','FS':'DB','SS':'DB','LB':'LB','ILB':'LB','OLB':'LB','MLB':'LB','DE':'DL','DT':'DL','NT':'DL','DL':'DL'}
 for r in inj.itertuples():
     if r.position in dpos:
         dinj.setdefault(r.team,[]).append([r.full_name,r.position,dpos[r.position],r.report_status,'' if pd.isna(r.report_primary_injury) else r.report_primary_injury])
 g=pd.read_csv('games.csv');g=g[(g.season==SEASON)&(g.game_type=='REG')]
-data={'asOf':AS_OF,'season':SEASON,'throughWeek':int(d.week.max()),'def':de,'off':of,'players':players,'status':status,'dinj':dinj,'plog':plog,'injWeek':CUR,
+data={'asOf':AS_OF,'season':SEASON,'throughWeek':int(d.week.max()),'def':de,'off':of,'players':players,'status':status,'dinj':dinj,'plog':plog,'kick':kick,'injWeek':CUR,
  'schedule':[[int(r.week),r.gameday,r.away_team,r.home_team,None if pd.isna(r.home_score) else [int(r.away_score),int(r.home_score)],r.gametime] for r in g.itertuples()]}
 json.dump(data,open('data.json','w'),separators=(',',':'))
 
