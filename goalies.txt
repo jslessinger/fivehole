@@ -79,3 +79,4 @@ ICE 2026020546 WSH@DAL 2026-12-15
 2026-12-15 TOR Anthony Stolarz confirmed
 2026-12-15 NYI Ilya Sorokin confirmed
 2026-12-15 DAL Jake Oettinger confirmed
+2026-12-21 TOR Sergei Bobrovsky confirmed
